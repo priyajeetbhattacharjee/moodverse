@@ -5,30 +5,73 @@
 
 @import './variables.css';
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-html, body {
-  min-height: 100%;
-  font-family: var(--font-family);
-  background-color: var(--bg-canvas);
-  color: var(--text-main);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--transition-slow);
-  overflow-x: hidden;
+  html, body {
+    min-height: 100%;
+    font-family: var(--font-family);
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--transition-slow);
+    overflow-x: hidden;
+  }
 }
 
 /* Accessible focus outline */
 :focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 3px;
+  outline: 3px solid var(--border-focus);
+  outline-offset: 2px;
   border-radius: var(--radius-sm);
+}
+
+/* Screen-reader-only helper */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 999;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-lg);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Crisp Lucide SVG inline icons */
+.lucide-inline-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
 }
 
 /* Ambient Background Mood Aura (Soft diffused natural lighting) */
@@ -150,6 +193,9 @@ html, body {
   font-size: var(--font-size-sm);
   transition: all var(--transition-fast);
   border: 1px solid transparent;
+  background: transparent;
+  width: 100%;
+  text-align: left;
   cursor: pointer;
 }
 
@@ -245,11 +291,10 @@ html, body {
   left: 0;
   right: 0;
   height: 64px;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(16px);
   border-top: 1px solid var(--border-light);
   z-index: 45;
-  display: none;
   justify-content: space-around;
   align-items: center;
   padding: 0 var(--space-xs);
@@ -327,7 +372,7 @@ html, body {
 }
 
 .btn-primary {
-  background: var(--color-primary-container);
+  background: var(--color-primary);
   color: var(--color-on-primary);
   box-shadow: var(--shadow-sm);
 }
@@ -358,15 +403,15 @@ html, body {
 }
 
 .btn-panic {
-  background: var(--color-tertiary-accent);
+  background: var(--color-tertiary);
   color: var(--color-on-tertiary);
-  box-shadow: 0 4px 14px rgba(217, 119, 127, 0.28);
+  box-shadow: 0 4px 14px rgba(145, 62, 71, 0.28);
   font-weight: 600;
 }
 
 .btn-panic:hover {
-  background: var(--color-tertiary);
-  box-shadow: 0 6px 18px rgba(145, 62, 71, 0.35);
+  background: var(--color-tertiary-hover);
+  box-shadow: 0 6px 18px rgba(122, 44, 54, 0.35);
 }
 
 .btn-sm {

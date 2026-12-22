@@ -35,12 +35,12 @@
   --bg-surface-container: #edebe4;
   --bg-surface-high: #e5e3dc;
 
-  /* Typography Colors */
+  /* Typography Colors (WCAG AA compliant contrast against cream/white surfaces) */
   --text-main: #1e2621;
-  --text-muted: #536056;
-  --text-subtle: #79867c;
-  --border-light: #e6e4dc;
-  --border-focus: #4a7c59;
+  --text-muted: #4b5850;
+  --text-subtle: #56635a;
+  --border-light: #e0ddd3;
+  --border-focus: #264e34;
 
   /* Ambient Mood Overlays */
   --mood-aura-1: rgba(74, 124, 89, 0.08);
@@ -183,7 +183,16 @@ body.low-sensory .animate-spin {
   animation: none !important;
 }
 
-/* Reduced motion preference */
+/* Reduced motion preference (OS setting or in-app toggle) */
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

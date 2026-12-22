@@ -32,21 +32,24 @@ class AuthService {
     return { success: true, user };
   }
 
-  async signUp({ name, preferredName, email, password, ageRange, city, initialMood }) {
-    await new Promise(r => setTimeout(r, 300));
-    const cleanName = (name || email.split('@')[0] || 'Sanctuary Member').trim();
+  async signUp({ name, preferredName = '', email = '', password = '', ageRange = '', city = '', initialMood = '' }) {
+    await new Promise(r => setTimeout(r, 150));
+    const cleanName = (name || email.split('@')[0] || 'MindCare Member').trim();
     const cleanPref = (preferredName || cleanName.split(' ')[0] || 'Friend').trim();
     const user = {
       id: 'usr_' + Date.now(),
       name: cleanName,
       preferredName: cleanPref,
       email: email.trim(),
-      ageRange: ageRange || '25-34',
-      city: (city || 'Bengaluru').trim(),
+      ageRange: ageRange || '',
+      city: (city || '').trim(),
       isLoggedIn: true,
       createdAt: new Date().toISOString()
     };
-    storageService.setUser(user);
+    const saved = storageService.setUser(user);
+    if (!saved) {
+      return { success: false, error: 'Could not save local profile.' };
+    }
     if (initialMood) {
       storageService.setCurrentMood(initialMood);
     }
@@ -63,12 +66,14 @@ class AuthService {
     return { success: true };
   }
 
-  async updateProfile(updates) {
+  updateProfile(updates) {
     const current = this.getCurrentUser() || {};
     const updated = { ...current, ...updates };
-    storageService.setUser(updated);
-    window.dispatchEvent(new CustomEvent('mindcare:auth_change', { detail: { user: updated } }));
-    return { success: true, user: updated };
+    const saved = storageService.setUser(updated);
+    if (saved) {
+      window.dispatchEvent(new CustomEvent('mindcare:auth_change', { detail: { user: updated } }));
+    }
+    return saved;
   }
 
   loginAsDemo(name = 'Rahul Sharma', preferredName = 'Rahul', city = 'Bengaluru') {

@@ -1,6 +1,6 @@
 /**
  * MindCare - Breathing & Grounding Styles
- * Interactive breathing circle and 5-4-3-2-1 grounding exercise.
+ * Serene Sanctuary styling for paced/uncounted breathing cues and 5-4-3-2-1 grounding.
  */
 
 .breathing-container {
@@ -8,127 +8,310 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--space-xl) var(--space-md);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
   position: relative;
-  min-height: 440px;
+  width: 100%;
+  gap: var(--space-lg);
 }
 
 /* Outer halo animation wrapper */
 .breath-circle-wrapper {
   position: relative;
-  width: 280px;
-  height: 280px;
+  width: 264px;
+  height: 264px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: var(--space-xl);
+  max-width: 100%;
 }
 
 .breath-halo {
   position: absolute;
-  inset: -20px;
+  inset: -16px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--color-primary-wash) 0%, transparent 70%);
-  opacity: 0.6;
-  transform: scale(0.9);
-  transition: transform var(--transition-slow), opacity var(--transition-slow);
+  background: radial-gradient(circle, var(--color-primary-wash) 0%, rgba(232, 240, 234, 0) 70%);
+  opacity: 0.65;
+  transform: scale(0.92);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  pointer-events: none;
 }
 
 .breath-circle {
-  width: 240px;
-  height: 240px;
+  width: 224px;
+  height: 224px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--color-primary-wash) 0%, #ffffff 100%);
-  border: 4px solid var(--color-primary);
+  border: 3px solid var(--color-primary);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(74, 124, 89, 0.15);
+  padding: var(--space-md);
+  box-shadow: 0 10px 28px rgba(49, 99, 66, 0.14);
   transform: scale(1);
-  transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.5s ease;
+  transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.5s ease, box-shadow 0.5s ease;
   z-index: 2;
   user-select: none;
+  position: relative;
 }
 
-/* Breathing States */
 .breath-circle.inhale {
-  transform: scale(1.35);
+  transform: scale(1.18);
   border-color: var(--color-primary);
-  box-shadow: 0 16px 40px rgba(74, 124, 89, 0.28);
+  box-shadow: 0 16px 38px rgba(49, 99, 66, 0.24);
 }
 
 .breath-circle.hold {
-  transform: scale(1.35);
+  transform: scale(1.18);
   border-color: var(--color-secondary);
 }
 
 .breath-circle.exhale {
   transform: scale(0.9);
   border-color: var(--color-primary-container);
-  box-shadow: 0 4px 14px rgba(74, 124, 89, 0.08);
+  box-shadow: 0 4px 14px rgba(49, 99, 66, 0.08);
+}
+
+/* Still visual / reduced motion mode: keep border & text cue without scaling */
+.breath-circle.still-visual,
+.breath-circle.still-visual.inhale,
+.breath-circle.still-visual.hold,
+.breath-circle.still-visual.exhale {
+  transform: scale(1) !important;
+  transition: none !important;
+}
+
+.breath-circle.still-visual.inhale {
+  background: linear-gradient(135deg, #dcebe0 0%, #f4faf6 100%);
+}
+
+.breath-circle.still-visual.exhale {
+  background: linear-gradient(135deg, #f7f4ec 0%, #ffffff 100%);
+}
+
+.breath-circle.still-visual.hold {
+  background: linear-gradient(135deg, #ebe9f6 0%, #fafafe 100%);
+}
+
+/* Gentle belly rise/fall visual */
+.belly-visual {
+  width: 248px;
+  height: 184px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #f8faf8 0%, #edf4ef 100%);
+  border: 2px solid var(--border-light);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 18px 16px 0;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.belly-wave {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: -24px;
+  height: 82px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, rgba(49, 99, 66, 0.28) 0%, rgba(74, 124, 89, 0.14) 100%);
+  border-top: 2.5px solid var(--color-primary);
+  transform: translateY(18px) scaleY(0.85);
+  transition: transform 4.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s ease;
+  pointer-events: none;
+}
+
+.belly-visual.inhale .belly-wave {
+  transform: translateY(-18px) scaleY(1.22);
+}
+
+.belly-visual.exhale .belly-wave {
+  transform: translateY(20px) scaleY(0.82);
+}
+
+.belly-visual.still-visual .belly-wave,
+.belly-visual.still-visual.inhale .belly-wave,
+.belly-visual.still-visual.exhale .belly-wave {
+  transition: none !important;
+  transform: translateY(6px) scaleY(1) !important;
+}
+
+.belly-visual.still-visual.inhale {
+  border-color: var(--color-primary);
+  background: linear-gradient(180deg, #eef6f0 0%, #dfece3 100%);
+}
+
+.belly-visual.still-visual.exhale {
+  border-color: var(--color-primary-container);
+  background: linear-gradient(180deg, #fbfaf6 0%, #f1efe7 100%);
 }
 
 .breath-label {
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   font-weight: 700;
   color: var(--text-main);
   letter-spacing: -0.01em;
   margin-bottom: 4px;
+  position: relative;
+  z-index: 2;
 }
 
 .breath-sublabel {
-  font-size: var(--font-size-sm);
+  font-size: 12px;
   color: var(--text-muted);
   font-weight: 500;
+  line-height: 1.4;
+  max-width: 185px;
+  position: relative;
+  z-index: 2;
 }
 
 .breath-timer {
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-2xl);
   font-weight: 800;
   color: var(--color-primary);
-  line-height: 1;
-  margin-top: 6px;
+  line-height: 1.1;
+  margin-top: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.breath-session-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.breath-session-meta strong {
+  color: var(--text-main);
 }
 
 /* Breathing Controls */
 .breath-controls {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-xs);
   flex-wrap: wrap;
   justify-content: center;
+}
+
+/* Pacing & Preferences Bar */
+.breath-settings-grid {
+  width: 100%;
+  max-width: 720px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-low);
+  border: 1px solid var(--border-light);
+}
+
+.breath-setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.breath-setting-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.breath-toggles-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.breath-inline-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.breath-inline-toggle input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-primary);
+}
+
+.breath-progress-track {
+  width: 100%;
+  max-width: 360px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-container);
+  overflow: hidden;
+}
+
+.breath-progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  width: 0%;
+  transition: width 0.25s linear;
 }
 
 /* Exercise Tabs */
 .technique-tabs {
   display: flex;
-  gap: var(--space-xs);
+  gap: 6px;
   background: var(--bg-surface-low);
-  padding: 4px;
-  border-radius: var(--radius-full);
-  margin-bottom: var(--space-xl);
+  padding: 6px;
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-lg);
   flex-wrap: wrap;
   justify-content: center;
+  border: 1px solid var(--border-light);
 }
 
 .technique-tab {
-  padding: 0.5rem 1.1rem;
+  padding: 0.45rem 0.95rem;
   border-radius: var(--radius-full);
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
   font-family: inherit;
-  font-size: var(--font-size-xs);
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.technique-tab:hover {
+  color: var(--text-main);
 }
 
 .technique-tab.active {
   background: var(--bg-surface);
   color: var(--color-primary);
+  border-color: var(--border-light);
   box-shadow: var(--shadow-sm);
 }
 
@@ -167,6 +350,7 @@
   justify-content: center;
   font-size: var(--font-size-xl);
   font-weight: 800;
+  flex-shrink: 0;
 }
 
 .grounding-step-title {
@@ -186,8 +370,20 @@
   gap: var(--space-xs);
 }
 
-.grounding-item-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
+@media (max-width: 480px) {
+  .breath-circle-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+  .breath-circle {
+    width: 196px;
+    height: 196px;
+  }
+  .belly-visual {
+    width: 100%;
+    max-width: 260px;
+  }
+  .breath-settings-grid {
+    grid-template-columns: 1fr;
+  }
 }

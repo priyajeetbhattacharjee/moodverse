@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind v4 theme bridge mapped directly to MindCare's Serene Sanctuary tokens.
+ * Preserves the exact biophilic sage, soft cream, lavender, and gentle rose palette.
+ */
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-main);
+  --color-card: var(--bg-surface);
+  --color-card-foreground: var(--text-main);
+  --color-popover: var(--bg-surface);
+  --color-popover-foreground: var(--text-main);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-secondary: var(--bg-surface-low);
+  --color-secondary-foreground: var(--text-main);
+  --color-muted: var(--bg-surface-low);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--color-primary-wash);
+  --color-accent-foreground: var(--color-primary);
+  --color-destructive: var(--color-tertiary);
+  --color-destructive-foreground: var(--color-on-tertiary);
+  --color-border: var(--border-light);
+  --color-input: var(--border-light);
+  --color-ring: var(--border-focus);
+  --font-sans: var(--font-family);
+}

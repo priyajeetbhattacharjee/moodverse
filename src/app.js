@@ -1,23 +1,26 @@
 /**
  * MindCare - Application Master Coordinator
- * Handles routing, mood theme application, modal state, and event coordination.
+ * Bridges existing vanilla ES modules with React / shadcn/ui / React Aria / Recharts views.
  */
 
 import { storageService } from './services/storageService.js';
-import { moodService, MOODS } from './services/moodService.js';
+import { moodService } from './services/moodService.js';
+import { getRegionConfig } from './services/regionService.js';
 import { renderNavigation } from './components/navigation.js';
-import { renderDashboard } from './components/dashboardView.js';
 import { renderChat, initChatHandlers } from './components/chatView.js';
-import { renderBreathing, initBreathingHandlers } from './components/breathingView.js';
-import { renderGames, initGamesHandlers } from './components/gamesView.js';
+import { renderBreathing, initBreathingHandlers, stopBreathingTimer } from './components/breathingView.js';
+import { renderGames, initGamesHandlers, stopGamesAnimation } from './components/gamesView.js';
 import { renderJournal, initJournalHandlers } from './components/journalView.js';
-import { renderMoodHistory, initHistoryHandlers } from './components/historyView.js';
 import { renderContacts, initContactsHandlers } from './components/contactsView.js';
-import { renderSettings, initSettingsHandlers } from './components/settingsView.js';
-import { renderPanicModal, initPanicModalHandlers } from './components/panicModal.js';
-import { renderOnboardingModal, initOnboardingHandlers } from './components/onboardingModal.js';
-import { renderLogin, initLoginHandlers } from './components/loginView.js';
 import { authService } from './services/authService.js';
+import {
+  mountDashboard,
+  mountMoodHistory,
+  mountSettings,
+  mountLogin,
+  mountGlobalModals,
+  unmountReactPage
+} from './react/mounts.tsx';
 
 class MindCareApp {
   constructor() {
@@ -28,6 +31,7 @@ class MindCareApp {
   init() {
     this.applyTheme();
     this.bindGlobalEvents();
+    mountGlobalModals((view, params = {}) => this.navigateTo(view, params));
 
     const isAuthed = authService.isAuthenticated();
     const hash = window.location.hash ? window.location.hash.replace('#', '') : '';
@@ -43,119 +47,72 @@ class MindCareApp {
       this.navigateTo(targetView);
     } else {
       this.renderAppShell();
-      this.injectModals();
       this.navigateTo(targetView || 'dashboard');
     }
   }
 
-  /**
-   * Applies active mood class and low-sensory state to document.body
-   */
   applyTheme() {
     const currentMood = moodService.getCurrentMood();
     const prefs = storageService.getPreferences();
 
-    // Reset theme classes
     document.body.className = '';
-
-    // Apply mood theme
     document.body.classList.add(currentMood.themeClass || 'theme-calm');
 
-    // Apply low-sensory mode
-    if (prefs.lowSensory) {
-      document.body.classList.add('low-sensory');
+    if (prefs.lowSensory) document.body.classList.add('low-sensory');
+    if (prefs.reducedMotion) {
+      document.body.classList.add('reduced-motion');
+      document.documentElement.style.scrollBehavior = 'auto';
+    } else {
+      document.documentElement.style.scrollBehavior = 'smooth';
     }
   }
 
   renderAppShell() {
     const appEl = document.getElementById('app');
     if (!appEl) return;
+    unmountReactPage();
     appEl.innerHTML = renderNavigation(this.currentView);
     this.bindNavigationEvents();
+    this.updateOfflineBanner();
   }
 
-  injectModals() {
-    const modalsContainer = document.getElementById('modals-container') || document.body;
-
-    // Remove existing if any
-    document.getElementById('panic-modal-overlay')?.remove();
-    document.getElementById('onboarding-modal-overlay')?.remove();
-    document.getElementById('quick-mood-modal-overlay')?.remove();
-
-    // 1. Panic Modal
-    const panicWrapper = document.createElement('div');
-    panicWrapper.innerHTML = renderPanicModal();
-    modalsContainer.appendChild(panicWrapper.firstElementChild);
-    initPanicModalHandlers();
-
-    // 2. Onboarding Modal
-    const obWrapper = document.createElement('div');
-    obWrapper.innerHTML = renderOnboardingModal();
-    modalsContainer.appendChild(obWrapper.firstElementChild);
-    initOnboardingHandlers();
-
-    // 3. Quick Mood Modal (for Change Mood buttons)
-    const moodModalWrapper = document.createElement('div');
-    moodModalWrapper.innerHTML = `
-      <div class="modal-overlay" id="quick-mood-modal-overlay">
-        <div class="modal-content" style="max-width: 520px;">
-          <div class="modal-header">
-            <div>
-              <div style="font-size: var(--font-size-md); font-weight: 700;">Check In With Yourself</div>
-              <div style="font-size: 12px; color: var(--text-muted);">How is your emotional weather shifting?</div>
-            </div>
-            <button class="modal-close-btn" id="btn-close-quick-mood"><span class="material-symbols-outlined">close</span></button>
-          </div>
-          <div class="modal-body">
-            <div class="mood-grid">
-              ${moodService.getAllMoods().map(m => `
-                <button class="mood-btn" data-modal-mood="${m.id}" type="button">
-                  <div class="mood-btn-icon"><span class="material-symbols-outlined">${m.icon}</span></div>
-                  <span class="mood-btn-label">${m.label}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-    modalsContainer.appendChild(moodModalWrapper.firstElementChild);
-    this.bindQuickMoodModal();
+  updateOfflineBanner() {
+    const banner = document.getElementById('offline-status-banner');
+    if (!banner) return;
+    const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    banner.hidden = !isOffline;
+    banner.style.display = isOffline ? 'flex' : 'none';
   }
 
-  bindQuickMoodModal() {
-    const overlay = document.getElementById('quick-mood-modal-overlay');
-    const closeBtn = document.getElementById('btn-close-quick-mood');
+  updateChromeMetadata() {
+    const currentMood = moodService.getCurrentMood();
+    const user = storageService.getUser();
+    const region = getRegionConfig(storageService.getRegion());
 
-    closeBtn?.addEventListener('click', () => {
-      overlay?.classList.remove('active');
-    });
+    const moodEl = document.getElementById('sidebar-user-mood');
+    if (moodEl) moodEl.textContent = `Mood: ${currentMood.label}`;
 
-    overlay?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-modal-mood]');
-      if (btn) {
-        const moodId = btn.dataset.modalMood;
-        moodService.setMood(moodId);
-        overlay.classList.remove('active');
-      }
-    });
+    const nameEl = document.getElementById('sidebar-user-name');
+    if (nameEl) nameEl.textContent = user?.preferredName || user?.name || 'Friend';
+
+    const regionEl = document.getElementById('topbar-region-label');
+    if (regionEl) {
+      regionEl.innerHTML = `MindCare • Region: <strong style="color: var(--text-main);">${region.name}</strong>`;
+    }
   }
 
   openPanicModal() {
-    const overlay = document.getElementById('panic-modal-overlay');
-    if (overlay) {
-      overlay.classList.add('active');
-    }
+    window.dispatchEvent(new CustomEvent('mindcare:open_panic_modal'));
   }
 
   openMoodModal() {
-    const overlay = document.getElementById('quick-mood-modal-overlay');
-    if (overlay) {
-      overlay.classList.add('active');
-    }
+    window.dispatchEvent(new CustomEvent('mindcare:open_mood_modal'));
   }
 
   navigateTo(view, params = {}) {
+    stopBreathingTimer();
+    stopGamesAnimation();
+
     this.currentView = view;
     this.subParams = params;
 
@@ -164,54 +121,68 @@ class MindCareApp {
     }
 
     if (view === 'login' || view === 'signup') {
-      this.currentView = view;
-      if (window.location.hash !== `#${view}`) {
-        window.history.replaceState(null, '', `#${view}`);
-      }
       const appEl = document.getElementById('app');
       if (appEl) {
-        appEl.innerHTML = renderLogin(view === 'signup' ? 'signup' : 'signin');
-        initLoginHandlers();
+        unmountReactPage();
+        mountLogin(appEl, view === 'signup' ? 'signup' : 'signin', () => {
+          setTimeout(() => {
+            this.renderAppShell();
+            this.navigateTo('dashboard');
+          }, 0);
+        });
       }
       return;
     }
 
-    // Ensure app shell is mounted if coming from standalone login
     let viewContent = document.getElementById('view-content');
     if (!viewContent || !document.querySelector('.app-shell')) {
       this.renderAppShell();
-      this.injectModals();
       viewContent = document.getElementById('view-content');
     }
 
-    // Update active state in desktop sidebar and mobile navigation
-    document.querySelectorAll('.sidebar-nav .nav-link').forEach(link => {
-      link.classList.toggle('active', link.dataset.view === view);
-    });
-
-    document.querySelectorAll('.mobile-bottom-nav .mobile-nav-item').forEach(item => {
-      item.classList.toggle('active', item.dataset.view === view);
-    });
-
-    // Close mobile more modal if open
-    document.getElementById('mobile-more-overlay')?.classList.remove('active');
-
     if (!viewContent) return;
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Update active state & aria-current
+    document.querySelectorAll('.sidebar-nav .nav-link, .mobile-bottom-nav .mobile-nav-item[data-view]').forEach(el => {
+      const isCurrent = el.dataset.view === view;
+      el.classList.toggle('active', isCurrent);
+      if (isCurrent) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
+    });
+
+    const moreOverlay = document.getElementById('mobile-more-overlay');
+    const moreBtn = document.getElementById('btn-mobile-more');
+    moreOverlay?.classList.remove('active');
+    moreBtn?.setAttribute('aria-expanded', 'false');
+
+    const prefersReduced =
+      storageService.getPreferences().reducedMotion ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+
+    const navCallback = (nextView, nextParams = {}) => this.navigateTo(nextView, nextParams);
 
     switch (view) {
       case 'dashboard':
-        viewContent.innerHTML = renderDashboard();
-        this.bindDashboardEvents();
+        mountDashboard(viewContent, navCallback, () => this.openPanicModal());
+        break;
+
+      case 'history':
+        mountMoodHistory(viewContent, navCallback);
+        break;
+
+      case 'settings':
+        mountSettings(viewContent, navCallback);
         break;
 
       case 'chat':
-        viewContent.innerHTML = renderChat();
-        initChatHandlers();
+        unmountReactPage();
+        viewContent.innerHTML = renderChat(params);
+        initChatHandlers(params);
         break;
 
       case 'breathe':
+        unmountReactPage();
         viewContent.innerHTML = renderBreathing(params.technique || null);
         initBreathingHandlers();
         if (params.tab === 'grounding') {
@@ -220,86 +191,81 @@ class MindCareApp {
         break;
 
       case 'games':
+        unmountReactPage();
         viewContent.innerHTML = renderGames(params.game || null);
         initGamesHandlers();
         break;
 
       case 'journal':
+        unmountReactPage();
         viewContent.innerHTML = renderJournal();
         initJournalHandlers();
         break;
 
-      case 'history':
-        viewContent.innerHTML = renderMoodHistory();
-        initHistoryHandlers();
-        break;
-
       case 'contacts':
+        unmountReactPage();
         viewContent.innerHTML = renderContacts();
         initContactsHandlers();
         break;
 
-      case 'settings':
-        viewContent.innerHTML = renderSettings();
-        initSettingsHandlers();
-        break;
-
       default:
-        viewContent.innerHTML = renderDashboard();
-        this.bindDashboardEvents();
+        mountDashboard(viewContent, navCallback, () => this.openPanicModal());
     }
+
+    this.updateChromeMetadata();
+    this.renderReturnToChatBanner(view, viewContent);
   }
 
-  bindDashboardEvents() {
-    // Mood selection pills
-    document.querySelectorAll('.mood-btn[data-mood-id]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.moodId;
-        moodService.setMood(id);
-      });
+  renderReturnToChatBanner(view, viewContent) {
+    document.getElementById('return-to-mitra-banner')?.remove();
+    const eligible = ['breathe', 'games', 'journal', 'contacts'];
+    if (!eligible.includes(view)) return;
+    let shouldShow = false;
+    try {
+      shouldShow = sessionStorage.getItem('mindcare_return_to_chat') === '1';
+    } catch {
+      return;
+    }
+    if (!shouldShow) return;
+
+    const banner = document.createElement('div');
+    banner.id = 'return-to-mitra-banner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Return to Mitra conversation');
+    banner.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;margin-bottom:16px;border-radius:14px;background:var(--color-primary-wash);border:1px solid var(--color-primary-container);font-size:13px;color:var(--text-main);';
+    banner.innerHTML = `
+      <span>You opened this from Mitra. Activities are optional and do not have to solve what you are dealing with.</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-return-to-mitra">Return to Mitra</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-dismiss-return-mitra" aria-label="Dismiss return banner">Dismiss</button>
+      </div>
+    `;
+    viewContent.prepend(banner);
+
+    banner.querySelector('#btn-return-to-mitra')?.addEventListener('click', () => {
+      try { sessionStorage.removeItem('mindcare_return_to_chat'); } catch { /* ignore */ }
+      this.navigateTo('chat');
     });
-
-    // Update mood button
-    document.getElementById('btn-open-mood-modal')?.addEventListener('click', () => {
-      this.openMoodModal();
-    });
-
-    // Panic Support Banner button
-    document.getElementById('btn-dashboard-panic')?.addEventListener('click', () => {
-      this.openPanicModal();
-    });
-
-    // 60s Grounding button
-    document.getElementById('btn-quick-grounding')?.addEventListener('click', () => {
-      this.navigateTo('breathe', { tab: 'grounding' });
-    });
-
-    // Action cards
-    document.querySelectorAll('.action-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const action = card.dataset.action;
-        const technique = card.dataset.technique;
-        const game = card.dataset.game;
-
-        if (action === 'breathe') this.navigateTo('breathe', { technique });
-        else if (action === 'games') this.navigateTo('games', { game });
-        else if (action === 'chat') this.navigateTo('chat');
-        else if (action === 'journal') this.navigateTo('journal');
-        else if (action === 'history') this.navigateTo('history');
-      });
+    banner.querySelector('#btn-dismiss-return-mitra')?.addEventListener('click', () => {
+      try { sessionStorage.removeItem('mindcare_return_to_chat'); } catch { /* ignore */ }
+      banner.remove();
     });
   }
 
   bindNavigationEvents() {
-    // Desktop Sidebar Links
-    document.querySelectorAll('.sidebar-nav .nav-link').forEach(link => {
-      link.addEventListener('click', () => {
+    document.querySelectorAll('.sidebar-nav .nav-link, .sidebar-brand').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (link.tagName === 'A') e.preventDefault();
         const view = link.dataset.view;
         if (view) this.navigateTo(view);
       });
     });
 
-    // Mobile Bottom Nav Items
+    document.getElementById('btn-sidebar-signout')?.addEventListener('click', async () => {
+      await authService.signOut();
+      this.navigateTo('login');
+    });
+
     document.querySelectorAll('.mobile-bottom-nav .mobile-nav-item[data-view]').forEach(item => {
       item.addEventListener('click', () => {
         const view = item.dataset.view;
@@ -307,102 +273,105 @@ class MindCareApp {
       });
     });
 
-    // Mobile More button
     const moreBtn = document.getElementById('btn-mobile-more');
     const moreOverlay = document.getElementById('mobile-more-overlay');
     const closeMoreBtn = document.getElementById('btn-close-mobile-more');
 
+    const closeMore = () => {
+      moreOverlay?.classList.remove('active');
+      moreBtn?.setAttribute('aria-expanded', 'false');
+    };
+
     moreBtn?.addEventListener('click', () => {
       moreOverlay?.classList.add('active');
+      moreBtn.setAttribute('aria-expanded', 'true');
+      closeMoreBtn?.focus();
     });
 
-    closeMoreBtn?.addEventListener('click', () => {
-      moreOverlay?.classList.remove('active');
+    closeMoreBtn?.addEventListener('click', closeMore);
+    moreOverlay?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMore();
     });
 
     moreOverlay?.addEventListener('click', (e) => {
+      if (e.target === moreOverlay) {
+        closeMore();
+        return;
+      }
       const link = e.target.closest('[data-view]');
       if (link) {
-        const view = link.dataset.view;
-        moreOverlay.classList.remove('active');
-        this.navigateTo(view);
+        closeMore();
+        this.navigateTo(link.dataset.view);
       }
     });
 
-    // Panic buttons everywhere
-    const panicBtns = [
+    [
       document.getElementById('btn-sidebar-panic'),
       document.getElementById('btn-header-panic'),
       document.getElementById('btn-mobile-panic'),
       document.getElementById('btn-more-panic')
-    ];
+    ].forEach(btn => btn?.addEventListener('click', () => this.openPanicModal()));
 
-    panicBtns.forEach(btn => {
-      btn?.addEventListener('click', () => {
-        this.openPanicModal();
-      });
-    });
-
-    // Quick Low Sensory Toggle in Header
     const lowSensoryBtn = document.getElementById('btn-quick-low-sensory');
     lowSensoryBtn?.addEventListener('click', () => {
       const prefs = storageService.getPreferences();
       const updated = !prefs.lowSensory;
       storageService.setPreferences({ lowSensory: updated });
       document.body.classList.toggle('low-sensory', updated);
+      lowSensoryBtn.setAttribute('aria-pressed', String(updated));
       const textEl = document.getElementById('low-sensory-status-text');
       if (textEl) textEl.textContent = updated ? 'Low Sensory: On' : 'Low Sensory';
     });
   }
 
   bindGlobalEvents() {
-    // When mood changes
-    window.addEventListener('mindcare:mood_change', (e) => {
+    window.addEventListener('mindcare:mood_change', () => {
       this.applyTheme();
-      // If currently on dashboard, refresh it smoothly
-      if (this.currentView === 'dashboard') {
-        const viewContent = document.getElementById('view-content');
-        if (viewContent) {
-          viewContent.innerHTML = renderDashboard();
-          this.bindDashboardEvents();
-        }
-      }
+      this.updateChromeMetadata();
     });
 
-    // When requested to open panic modal from another view
-    window.addEventListener('mindcare:open_panic_modal', () => {
-      this.openPanicModal();
+    window.addEventListener('mindcare:storage_update', () => {
+      this.updateChromeMetadata();
     });
 
-    // When requested to navigate
     window.addEventListener('mindcare:navigate', (e) => {
       if (e.detail?.view) {
         this.navigateTo(e.detail.view, e.detail);
       }
     });
 
-    // When auth status changes
     window.addEventListener('mindcare:auth_change', (e) => {
       if (e.detail?.user?.isLoggedIn) {
-        this.renderAppShell();
-        this.injectModals();
-        this.navigateTo('dashboard');
-      } else {
-        this.navigateTo('signup');
+        this.updateChromeMetadata();
       }
     });
 
-    // Hash navigation listener
+    window.addEventListener('online', () => this.updateOfflineBanner());
+    window.addEventListener('offline', () => this.updateOfflineBanner());
+
     window.addEventListener('hashchange', () => {
       const hash = window.location.hash.replace('#', '') || 'dashboard';
       if (hash && hash !== this.currentView) {
-        this.navigateTo(hash);
+        setTimeout(() => {
+          if (hash !== this.currentView) {
+            this.navigateTo(hash);
+          }
+        }, 0);
       }
     });
   }
 }
 
-// Instantiate on DOM load
+// Dev-only axe-core accessibility check helper
+if (import.meta.env.DEV) {
+  window.__runAxeAudit = async () => {
+    const axe = await import('axe-core');
+    return axe.default.run(document, {
+      runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']
+    });
+  };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const app = new MindCareApp();
   app.init();

@@ -11,26 +11,28 @@ export const MOODS = {
     label: 'Happy',
     sublabel: 'Positive & Bright',
     icon: 'wb_sunny',
+    chartLevel: 5,
+    chartColor: '#b45309',
     themeClass: 'theme-happy',
-    message: "You seem to be having a lighter day. Let's help you hold onto that feeling.",
+    message: "You seem to be having a lighter day. You can take a moment to savor what's going well.",
     colors: {
       primary: '#316342',
       accent: '#d97706',
       bgGlow: 'rgba(251, 191, 36, 0.12)',
       pillBg: '#fef3c7',
-      pillColor: '#92400e'
+      pillColor: '#78350f'
     },
     recommendedBreathing: {
       id: 'coherent',
       name: 'Coherent Breathing',
       duration: '5 min',
-      benefit: 'Sustains positive heart-rate coherence and emotional vitality'
+      benefit: 'A steady, unhurried rhythm to stay present with your day'
     },
     recommendedActivity: {
       id: 'colour-flow',
       name: 'Colour Flow',
-      type: 'Calm Game',
-      desc: 'Play with gentle radiant colors and mindful touch patterns'
+      type: 'Calm Activity',
+      desc: 'Explore gentle radiant colors and mindful touch patterns'
     },
     recommendedJournalPrompt: 'What made you smile or feel grateful today?'
   },
@@ -39,8 +41,10 @@ export const MOODS = {
     label: 'Calm',
     sublabel: 'Peaceful & Grounded',
     icon: 'spa',
+    chartLevel: 4,
+    chartColor: '#316342',
     themeClass: 'theme-calm',
-    message: "You're in a steady, grounded place. Let's nurture this stillness.",
+    message: "A steady moment to pause, breathe, and check in with what you need.",
     colors: {
       primary: '#316342',
       accent: '#4a7c59',
@@ -52,13 +56,13 @@ export const MOODS = {
       id: 'coherent',
       name: 'Coherent Breathing',
       duration: '5 min',
-      benefit: 'Harmonizes breath with heart rhythm for sustained peace'
+      benefit: 'A balanced, rhythmic breathing pace for quiet reflection'
     },
     recommendedActivity: {
       id: 'zen-garden',
       name: 'Zen Garden',
-      type: 'Calm Game',
-      desc: 'Rake gentle patterns in smooth sand with peaceful focus'
+      type: 'Calm Activity',
+      desc: 'Rake gentle patterns in smooth sand at your own pace'
     },
     recommendedJournalPrompt: 'What is bringing you a sense of balance today?'
   },
@@ -67,8 +71,10 @@ export const MOODS = {
     label: 'Okay',
     sublabel: 'Steady & Even',
     icon: 'balance',
+    chartLevel: 3,
+    chartColor: '#475569',
     themeClass: 'theme-okay',
-    message: "Even an ordinary day is a good day to pause and check in with yourself.",
+    message: "Even an ordinary day is a good moment to pause and check in with yourself.",
     colors: {
       primary: '#3d6b52',
       accent: '#64748b',
@@ -80,12 +86,12 @@ export const MOODS = {
       id: 'coherent',
       name: 'Coherent Breathing',
       duration: '4 min',
-      benefit: 'Brings steady rhythm and mindful clarity to your day'
+      benefit: 'Offers a steady, simple rhythm for a midday pause'
     },
     recommendedActivity: {
       id: 'ripple-pond',
       name: 'Ripple Pond',
-      type: 'Calm Game',
+      type: 'Calm Activity',
       desc: 'Tap the water surface to create soothing, gentle ripples'
     },
     recommendedJournalPrompt: 'How does your body feel right now at this moment?'
@@ -95,11 +101,13 @@ export const MOODS = {
     label: 'Sad',
     sublabel: 'Low & Tender',
     icon: 'water_drop',
+    chartLevel: 2,
+    chartColor: '#2563eb',
     themeClass: 'theme-sad',
-    message: "You don't need to fix everything right now. We can start with something small.",
+    message: "You don't need to fix everything right now. You can start with something small.",
     colors: {
-      primary: '#3e6584',
-      accent: '#818cf8',
+      primary: '#2c5282',
+      accent: '#4f46e5',
       bgGlow: 'rgba(99, 102, 241, 0.08)',
       pillBg: '#eff6ff',
       pillColor: '#1e3a8a'
@@ -108,13 +116,13 @@ export const MOODS = {
       id: 'coherent',
       name: 'Gentle Breathing',
       duration: '3 min',
-      benefit: 'Soft, unhurried breaths to give your chest breathing room'
+      benefit: 'Soft, unhurried breaths whenever you want a quiet pause'
     },
     recommendedActivity: {
       id: 'colour-flow',
       name: 'Colour Flow',
-      type: 'Calm Game',
-      desc: 'Slow, restorative colors to gently uplift your visual field'
+      type: 'Calm Activity',
+      desc: 'Slow, gentle color blends to rest your attention on'
     },
     recommendedJournalPrompt: 'What would feel kind or comforting to hear right now?'
   },
@@ -123,10 +131,12 @@ export const MOODS = {
     label: 'Anxious',
     sublabel: 'Restless & Nervous',
     icon: 'air',
+    chartLevel: 2,
+    chartColor: '#0f766e',
     themeClass: 'theme-anxious',
-    message: "Let's slow things down together. Take this one breath at a time.",
+    message: "Take things one breath at a time. You can move at whatever pace helps most.",
     colors: {
-      primary: '#2f6f65',
+      primary: '#0f766e',
       accent: '#0d9488',
       bgGlow: 'rgba(13, 148, 136, 0.10)',
       pillBg: '#ccfbf1',
@@ -136,26 +146,28 @@ export const MOODS = {
       id: 'box',
       name: 'Box Breathing (4-4-4-4)',
       duration: '4 min',
-      benefit: 'Regulates autonomic nervous system and slows racing thoughts'
+      benefit: 'A structured 4-count rhythm that may help slow racing thoughts'
     },
     recommendedActivity: {
       id: 'ripple-pond',
       name: 'Ripple Pond',
-      type: 'Calm Game',
-      desc: 'Watch water ripples dissipate slowly to calm physical restlessness'
+      type: 'Calm Activity',
+      desc: 'Watch gentle water ripples settle at your own pace'
     },
-    recommendedJournalPrompt: 'What is one thing inside your control right now?'
+    recommendedJournalPrompt: 'What is one small thing within your reach right now?'
   },
   stressed: {
     id: 'stressed',
     label: 'Stressed',
     sublabel: 'Tense & Pressured',
     icon: 'compress',
+    chartLevel: 2,
+    chartColor: '#5c569b',
     themeClass: 'theme-stressed',
-    message: "Take a deep pause. Let your shoulders drop away from your ears.",
+    message: "If you'd like, take a short pause and notice if your shoulders can soften.",
     colors: {
       primary: '#3b6750',
-      accent: '#605790',
+      accent: '#5c569b',
       bgGlow: 'rgba(96, 87, 144, 0.08)',
       pillBg: '#ede9fe',
       pillColor: '#4c1d95'
@@ -164,23 +176,25 @@ export const MOODS = {
       id: 'sigh',
       name: 'Physiological Sigh',
       duration: '3 min',
-      benefit: 'Fastest biological way to lower heart rate and release lung tension'
+      benefit: 'Two gentle inhales and a longer exhale to help release tension'
     },
     recommendedActivity: {
       id: 'zen-garden',
       name: 'Zen Garden',
-      type: 'Calm Game',
-      desc: 'Direct your attention toward tactile raking in virtual sand'
+      type: 'Calm Activity',
+      desc: 'Shift attention to quiet, tactile raking in virtual sand'
     },
-    recommendedJournalPrompt: 'What pressure can you give yourself permission to put down for 15 minutes?'
+    recommendedJournalPrompt: 'What pressure could you set down for the next 15 minutes?'
   },
   angry: {
     id: 'angry',
     label: 'Angry',
     sublabel: 'Irritated & Hot',
     icon: 'local_fire_department',
+    chartLevel: 1,
+    chartColor: '#c2410c',
     themeClass: 'theme-angry',
-    message: "Anger is a signal, not a failure. Let's give you some space to cool the heat.",
+    message: "Frustration can be a signal that something matters to you. Take some space if you need it.",
     colors: {
       primary: '#476854',
       accent: '#c2410c',
@@ -192,26 +206,28 @@ export const MOODS = {
       id: '478',
       name: '4-7-8 Breathing',
       duration: '4 min',
-      benefit: 'Extended exhales stimulate parasympathetic brake and cool the pulse'
+      benefit: 'Extended exhales to invite a slower, steadier pace'
     },
     recommendedActivity: {
       id: 'bubble-pop',
       name: 'Bubble Pop Calm',
-      type: 'Calm Game',
-      desc: 'Tap and release floating bubbles to redirect kinetic tension safely'
+      type: 'Calm Activity',
+      desc: 'Tap and release floating bubbles to redirect restless energy'
     },
-    recommendedJournalPrompt: 'What boundary was crossed, and what do you need right now to feel heard?'
+    recommendedJournalPrompt: 'What boundary feels important to you right now?'
   },
   overwhelmed: {
     id: 'overwhelmed',
     label: 'Overwhelmed',
-    sublabel: 'Sensory Overload',
+    sublabel: 'Too Much At Once',
     icon: 'cyclone',
+    chartLevel: 1,
+    chartColor: '#52525b',
     themeClass: 'theme-overwhelmed',
-    message: "Too much at once? Let's take everything else off the table right now.",
+    message: "If things feel crowded right now, you can focus on just one simple step.",
     colors: {
       primary: '#316342',
-      accent: '#717971',
+      accent: '#52525b',
       bgGlow: 'rgba(113, 121, 113, 0.06)',
       pillBg: '#f3f4f6',
       pillColor: '#374151'
@@ -220,17 +236,51 @@ export const MOODS = {
       id: 'box',
       name: 'Box Breathing (4-4-4-4)',
       duration: '3 min',
-      benefit: 'Clear 4-step cadence brings order to scattered mental overload'
+      benefit: 'A simple 4-step cadence to help narrow focus gently'
     },
     recommendedActivity: {
       id: 'focus-dot',
       name: 'Focus Dot',
-      type: 'Calm Game',
-      desc: 'Follow a single moving dot to anchor eye movements and stop sensory flooding'
+      type: 'Calm Activity',
+      desc: 'Follow one slow-moving dot when screens feel too busy'
     },
-    recommendedJournalPrompt: 'What is the ONLY thing that truly needs your attention in the next hour?'
+    recommendedJournalPrompt: 'What is one small thing that can wait until later?'
   }
 };
+
+export const ENERGY_OPTIONS = [
+  { id: 'low', label: 'Low' },
+  { id: 'steady', label: 'Steady' },
+  { id: 'high', label: 'High' }
+];
+
+export const SLEEP_OPTIONS = [
+  { id: 'restless', label: 'Restless' },
+  { id: 'okay', label: 'Okay' },
+  { id: 'rested', label: 'Rested' }
+];
+
+export const CHECKIN_CONTEXT_TAGS = [
+  'Work',
+  'Study',
+  'Rest',
+  'Movement',
+  'Social',
+  'Family',
+  'Outdoors',
+  'Screen break'
+];
+
+export const WHAT_HELPED_OPTIONS = [
+  'Slow breathing',
+  'Short walk',
+  'Water or food',
+  'Quiet break',
+  'Writing it down',
+  'Talking to someone',
+  'Music or rest',
+  "Nothing yet — that's okay"
+];
 
 class MoodService {
   getAllMoods() {
@@ -250,26 +300,66 @@ class MoodService {
     return this.getMood(id);
   }
 
-  setMood(moodId, note = '') {
+  setMood(moodId, note = '', context = {}) {
     if (!MOODS[moodId]) moodId = 'calm';
-    storageService.setCurrentMood(moodId);
+    const savedMood = storageService.setCurrentMood(moodId);
 
-    // Record in history
+    const cleanTags = Array.isArray(context.tags)
+      ? [...new Set(context.tags.map(t => String(t).trim()).filter(Boolean))].slice(0, 10)
+      : [];
+    const cleanHelped = Array.isArray(context.whatHelped)
+      ? [...new Set(context.whatHelped.map(t => String(t).trim()).filter(Boolean))].slice(0, 8)
+      : [];
+
     const history = storageService.getMoodHistory();
     const newEntry = {
       id: 'mh_' + Date.now(),
       mood: moodId,
       timestamp: new Date().toISOString(),
-      note: note.trim()
+      note: String(note || '').trim(),
+      energy: context.energy || '',
+      sleep: context.sleep || '',
+      tags: cleanTags,
+      whatHelped: cleanHelped,
+      whatHelpedNote: String(context.whatHelpedNote || '').trim()
     };
-    storageService.setMoodHistory([newEntry, ...history]);
+    const savedHistory = storageService.setMoodHistory([newEntry, ...history]);
 
-    // Dispatch global event for theme & dashboard adaptation
     window.dispatchEvent(new CustomEvent('mindcare:mood_change', {
-      detail: { moodId, mood: MOODS[moodId], entry: newEntry }
+      detail: { moodId, mood: MOODS[moodId], entry: newEntry, saved: savedMood && savedHistory }
     }));
 
-    return MOODS[moodId];
+    return { ...MOODS[moodId], entryId: newEntry.id, saved: savedMood && savedHistory };
+  }
+
+  updateMoodEntry(entryId, updates = {}) {
+    if (!entryId) return false;
+    const history = storageService.getMoodHistory();
+    let found = false;
+    const updated = history.map(item => {
+      if (item.id !== entryId) return item;
+      found = true;
+      const next = { ...item };
+      if ('note' in updates) next.note = String(updates.note || '').trim();
+      if ('energy' in updates) next.energy = updates.energy || '';
+      if ('sleep' in updates) next.sleep = updates.sleep || '';
+      if (Array.isArray(updates.tags)) {
+        next.tags = [...new Set(updates.tags.map(t => String(t).trim()).filter(Boolean))].slice(0, 10);
+      }
+      if (Array.isArray(updates.whatHelped)) {
+        next.whatHelped = [...new Set(updates.whatHelped.map(t => String(t).trim()).filter(Boolean))].slice(0, 8);
+      }
+      if ('whatHelpedNote' in updates) {
+        next.whatHelpedNote = String(updates.whatHelpedNote || '').trim();
+      }
+      return next;
+    });
+    if (!found) return false;
+    const saved = storageService.setMoodHistory(updated);
+    if (saved) {
+      window.dispatchEvent(new CustomEvent('mindcare:storage_update', { detail: { key: 'mindcare_mood_history' } }));
+    }
+    return saved;
   }
 
   getMoodStats() {

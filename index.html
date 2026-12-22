@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MindCare — Your Personal Mental Wellness Companion</title>
-  <meta name="description" content="India-focused emotional support, mood-adaptive mindfulness, somatic breathing, and trusted panic care companion." />
+  <title>MindCare — Personal Mental Wellness Companion</title>
+  <meta name="description" content="Emotional self-care companion with mood check-ins, Recharts mood history, guided breathing, journaling, calming activities, and region-aware crisis resources." />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Material Symbols Outlined -->
+  <!-- Google Fonts: Plus Jakarta Sans (icons now use bundled Lucide SVGs) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
-  <!-- Core Stylesheets -->
+  <!-- Tailwind v4 / shadcn tokens + Core MindCare Stylesheets -->
+  <link rel="stylesheet" href="/src/styles/shadcn.css" />
   <link rel="stylesheet" href="/src/styles/variables.css" />
   <link rel="stylesheet" href="/src/styles/main.css" />
   <link rel="stylesheet" href="/src/styles/components.css" />
@@ -22,8 +22,10 @@
   <link rel="stylesheet" href="/src/styles/login.css" />
 </head>
 <body class="theme-calm">
+  <a href="#view-content" class="skip-link">Skip to main content</a>
   <div id="app"></div>
   <div id="modals-container"></div>
+  <div id="react-modals-root"></div>
 
   <!-- Main ES Module Application Script -->
   <script type="module" src="/src/app.js"></script>

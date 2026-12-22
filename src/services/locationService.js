@@ -12,6 +12,7 @@ class LocationService {
     if (!('geolocation' in navigator)) {
       return {
         success: false,
+        reasonCode: 'unsupported',
         error: 'Geolocation is not supported by your browser.'
       };
     }
@@ -43,19 +44,24 @@ class LocationService {
         },
         (error) => {
           let errorMsg = 'Could not obtain location.';
+          let reasonCode = 'position_unavailable';
           switch (error.code) {
             case error.PERMISSION_DENIED:
-              errorMsg = 'Location permission was denied. You can still send a panic alert without GPS.';
+              reasonCode = 'permission_denied';
+              errorMsg = 'Location permission was denied. Alert will continue without a map link.';
               break;
             case error.POSITION_UNAVAILABLE:
+              reasonCode = 'position_unavailable';
               errorMsg = 'Location information is currently unavailable on this device.';
               break;
             case error.TIMEOUT:
-              errorMsg = 'Location request timed out. Please check device GPS or try again.';
+              reasonCode = 'timeout';
+              errorMsg = 'Location request timed out. Alert will continue without a map link.';
               break;
           }
           resolve({
             success: false,
+            reasonCode,
             error: errorMsg
           });
         },

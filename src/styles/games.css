@@ -1,12 +1,12 @@
 /**
  * MindCare - Calming Wellness Activities & Games
- * Non-competitive, gentle interactions.
+ * Non-competitive, gentle, keyboard/touch/mouse accessible interactions.
  */
 
 .game-viewport {
   position: relative;
   width: 100%;
-  height: 480px;
+  height: clamp(290px, 52vh, 460px);
   background: var(--bg-surface-low);
   border-radius: var(--radius-xl);
   overflow: hidden;
@@ -22,60 +22,281 @@
   width: 100%;
   height: 100%;
   display: block;
+  touch-action: none;
+  outline: none;
 }
 
-.game-toolbar {
-  position: absolute;
-  top: var(--space-md);
-  right: var(--space-md);
-  display: flex;
-  gap: var(--space-xs);
-  z-index: 10;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  padding: 4px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
+.game-canvas:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--color-primary);
 }
 
-.game-instruction-pill {
-  position: absolute;
-  bottom: var(--space-md);
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  padding: 0.4rem 1.2rem;
-  border-radius: var(--radius-full);
-  font-size: var(--font-size-xs);
+.game-instruction-bar {
+  font-size: 13px;
   color: var(--text-muted);
+  background: var(--bg-surface-low);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.9rem;
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.game-subcontrols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-inline-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.game-inline-toggle input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-primary);
+}
+
+/* Soundscape Mixer */
+.soundscape-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.soundscape-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-low);
+  border: 1px solid var(--border-light);
+}
+
+.soundscape-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.soundscape-channel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.soundscape-channel.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-wash);
+}
+
+.soundscape-channel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.soundscape-channel-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.soundscape-slider {
+  width: 100%;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Slow Pattern Builder */
+.pattern-builder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.pattern-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--bg-surface-low);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+}
+
+.pattern-tool-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pattern-tool-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-subtle);
+}
+
+.pattern-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pattern-color-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.pattern-color-btn.active {
+  border-color: var(--text-main);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-primary);
+}
+
+.pattern-shape-btn {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.pattern-shape-btn.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-wash);
+  color: var(--color-primary);
+}
+
+.pattern-boards-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.pattern-grid {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
   border: 1px solid var(--border-light);
   box-shadow: var(--shadow-sm);
-  pointer-events: none;
-  white-space: nowrap;
+  width: fit-content;
+  max-width: 100%;
 }
 
-/* Zen Sand Garden specifics */
-.zen-sand-container {
-  background: #f4ede2;
-  cursor: crosshair;
+.pattern-cell {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface-low);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.12s ease, background 0.12s ease;
 }
 
-/* Focus Dot specifics */
-.focus-track {
-  position: relative;
-  width: 100%;
-  height: 100%;
+.pattern-cell:hover {
+  border-color: var(--color-primary);
 }
 
-.focus-moving-dot {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-primary-container) 0%, var(--color-primary) 100%);
-  box-shadow: 0 0 20px rgba(74, 124, 89, 0.4);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
+.pattern-cell:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.pattern-repeat-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pattern-repeat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 2px;
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+}
+
+.pattern-mini-tile {
+  display: grid;
+  gap: 1px;
+}
+
+.pattern-mini-cell {
+  width: 18px;
+  height: 18px;
+  background: var(--bg-surface-low);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 520px) {
+  .game-viewport {
+    height: 300px;
+  }
+  .pattern-cell {
+    width: 40px;
+    height: 40px;
+  }
+  .pattern-mini-cell {
+    width: 14px;
+    height: 14px;
+  }
 }

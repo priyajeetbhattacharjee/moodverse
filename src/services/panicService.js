@@ -54,12 +54,17 @@ class PanicService {
 
   addContact(contact) {
     const contacts = this.getContacts();
+    const channels = contact.channels && typeof contact.channels === 'object'
+      ? { sms: Boolean(contact.channels.sms), whatsapp: Boolean(contact.channels.whatsapp) }
+      : { sms: true, whatsapp: true };
+
     const newContact = {
       id: 'contact_' + Date.now(),
       name: contact.name.trim(),
       phone: contact.phone.trim(),
       relationship: contact.relationship || 'Friend',
-      isPrimary: contacts.length === 0 ? true : Boolean(contact.isPrimary)
+      isPrimary: contacts.length === 0 ? true : Boolean(contact.isPrimary),
+      channels
     };
 
     if (newContact.isPrimary) {
@@ -76,7 +81,13 @@ class PanicService {
     if (updates.isPrimary) {
       contacts.forEach(c => c.isPrimary = false);
     }
-    contacts = contacts.map(c => (c.id === id ? { ...c, ...updates } : c));
+    contacts = contacts.map(c => {
+      if (c.id !== id) return c;
+      const nextChannels = updates.channels && typeof updates.channels === 'object'
+        ? { sms: Boolean(updates.channels.sms), whatsapp: Boolean(updates.channels.whatsapp) }
+        : c.channels || { sms: true, whatsapp: true };
+      return { ...c, ...updates, channels: nextChannels };
+    });
     storageService.setContacts(contacts);
     return contacts;
   }
