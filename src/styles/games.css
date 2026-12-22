@@ -1,0 +1,81 @@
+/**
+ * MindCare - Calming Wellness Activities & Games
+ * Non-competitive, gentle interactions.
+ */
+
+.game-viewport {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: var(--bg-surface-low);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.game-toolbar {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  display: flex;
+  gap: var(--space-xs);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 4px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.game-instruction-pill {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 1.2rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Zen Sand Garden specifics */
+.zen-sand-container {
+  background: #f4ede2;
+  cursor: crosshair;
+}
+
+/* Focus Dot specifics */
+.focus-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.focus-moving-dot {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-primary-container) 0%, var(--color-primary) 100%);
+  box-shadow: 0 0 20px rgba(74, 124, 89, 0.4);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}

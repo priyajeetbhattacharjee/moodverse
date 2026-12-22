@@ -1,0 +1,194 @@
+/**
+ * MindCare - Serene Sanctuary Design Tokens
+ * Reused & adapted from Stitch MindCare Serene Sanctuary design system.
+ */
+
+:root {
+  /* Core Brand Colors */
+  --color-primary: #316342;
+  --color-primary-container: #4a7c59;
+  --color-primary-hover: #264e34;
+  --color-primary-fixed: #b9efc5;
+  --color-on-primary-fixed: #00210e;
+  --color-primary-wash: #e8f0ea;
+  --color-on-primary: #ffffff;
+
+  /* Secondary Lavender Accent */
+  --color-secondary: #5c569b;
+  --color-secondary-container: #bab3ff;
+  --color-secondary-wash: #f0eeff;
+  --color-on-secondary: #ffffff;
+
+  /* Tertiary / Panic Support (Gentle Alert Rose - non-aggressive) */
+  --color-tertiary: #913e47;
+  --color-tertiary-accent: #d9777f;
+  --color-tertiary-hover: #7a2c36;
+  --color-tertiary-container: #ffdad6;
+  --color-tertiary-wash: #fdf2f2;
+  --color-on-tertiary: #ffffff;
+
+  /* Neutral & Canvas Tier */
+  --bg-canvas: #fbfbfa;
+  --bg-surface: #ffffff;
+  --bg-surface-dim: #f3f2ed;
+  --bg-surface-low: #f7f6f2;
+  --bg-surface-container: #edebe4;
+  --bg-surface-high: #e5e3dc;
+
+  /* Typography Colors */
+  --text-main: #1e2621;
+  --text-muted: #536056;
+  --text-subtle: #79867c;
+  --border-light: #e6e4dc;
+  --border-focus: #4a7c59;
+
+  /* Ambient Mood Overlays */
+  --mood-aura-1: rgba(74, 124, 89, 0.08);
+  --mood-aura-2: rgba(92, 86, 155, 0.05);
+
+  /* Spacing Scale */
+  --space-xxs: 0.125rem; /* 2px */
+  --space-xs: 0.25rem;   /* 4px */
+  --space-sm: 0.5rem;    /* 8px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2.5rem;    /* 40px */
+  --space-2xl: 4rem;     /* 64px */
+
+  /* Border Radii */
+  --radius-xs: 0.25rem;  /* 4px */
+  --radius-sm: 0.5rem;   /* 8px */
+  --radius-md: 0.75rem;  /* 12px */
+  --radius-lg: 1rem;     /* 16px */
+  --radius-xl: 1.5rem;   /* 24px */
+  --radius-full: 9999px;
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 2px 8px -2px rgba(30, 38, 33, 0.04), 0 1px 3px 0 rgba(30, 38, 33, 0.02);
+  --shadow-md: 0 8px 24px -4px rgba(30, 38, 33, 0.06), 0 2px 6px -1px rgba(30, 38, 33, 0.03);
+  --shadow-lg: 0 18px 40px -8px rgba(30, 38, 33, 0.09), 0 4px 12px -2px rgba(30, 38, 33, 0.04);
+  --shadow-float: 0 20px 48px -10px rgba(74, 124, 89, 0.14);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-breath: 4000ms ease-in-out;
+
+  /* Typography */
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-md: 1rem;       /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.375rem;   /* 22px */
+  --font-size-2xl: 1.75rem;   /* 28px */
+  --font-size-3xl: 2.25rem;   /* 36px */
+}
+
+/* ==========================================================================
+   MOOD-ADAPTIVE ATMOSPHERES
+   Dynamic theme shifts based on active user emotional state
+   ========================================================================== */
+
+/* 1. Happy / Positive: warm cream, gentle sunlit amber, sage */
+body.theme-happy {
+  --bg-canvas: #fffdf6;
+  --bg-surface-low: #fdfaf0;
+  --mood-aura-1: rgba(245, 158, 11, 0.10);
+  --mood-aura-2: rgba(74, 124, 89, 0.08);
+  --color-primary-wash: #fef7dc;
+}
+
+/* 2. Calm: balanced biophilic sage, restorative cream */
+body.theme-calm {
+  --bg-canvas: #fbfbfa;
+  --bg-surface-low: #f6f8f6;
+  --mood-aura-1: rgba(74, 124, 89, 0.10);
+  --mood-aura-2: rgba(92, 86, 155, 0.05);
+  --color-primary-wash: #e8f0ea;
+}
+
+/* 3. Okay: balanced soft neutral */
+body.theme-okay {
+  --bg-canvas: #fafaf9;
+  --bg-surface-low: #f5f5f4;
+  --mood-aura-1: rgba(100, 116, 139, 0.07);
+  --mood-aura-2: rgba(74, 124, 89, 0.06);
+  --color-primary-wash: #edf2ed;
+}
+
+/* 4. Sad / Low: gentle comforting soft blue tint, muted lavender, non-depressing */
+body.theme-sad {
+  --bg-canvas: #f6f9fc;
+  --bg-surface-low: #edf4fa;
+  --mood-aura-1: rgba(96, 165, 250, 0.09);
+  --mood-aura-2: rgba(147, 130, 224, 0.07);
+  --color-primary-wash: #e5edf5;
+}
+
+/* 5. Anxious: grounding sage, muted teal, calming beige */
+body.theme-anxious {
+  --bg-canvas: #f4f8f7;
+  --bg-surface-low: #eaf3f1;
+  --mood-aura-1: rgba(20, 148, 136, 0.09);
+  --mood-aura-2: rgba(74, 124, 89, 0.09);
+  --color-primary-wash: #e0efe9;
+}
+
+/* 6. Stressed: warm neutral earthy tone, sage, soft blue */
+body.theme-stressed {
+  --bg-canvas: #f9f7f2;
+  --bg-surface-low: #f2eee5;
+  --mood-aura-1: rgba(92, 86, 155, 0.08);
+  --mood-aura-2: rgba(74, 124, 89, 0.07);
+  --color-primary-wash: #e9ece4;
+}
+
+/* 7. Angry: warm muted terracotta/clay, beige, peaceful soothing tones (NO red!) */
+body.theme-angry {
+  --bg-canvas: #fcf6f1;
+  --bg-surface-low: #f6ede3;
+  --mood-aura-1: rgba(234, 88, 12, 0.07);
+  --mood-aura-2: rgba(74, 124, 89, 0.07);
+  --color-primary-wash: #f7ebe1;
+}
+
+/* 8. Overwhelmed: ultra low-sensory minimalist cream/sage, reduced cognitive stimulation */
+body.theme-overwhelmed {
+  --bg-canvas: #f8f8f7;
+  --bg-surface-low: #f2f2f0;
+  --mood-aura-1: transparent;
+  --mood-aura-2: transparent;
+  --color-primary-wash: #eaeae7;
+}
+
+/* ==========================================================================
+   LOW SENSORY MODE OVERRIDES
+   Instantly removes ambient movement, blurs, heavy decor, and extra visual density
+   ========================================================================== */
+body.low-sensory {
+  --mood-aura-1: transparent !important;
+  --mood-aura-2: transparent !important;
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.07) !important;
+  --shadow-float: 0 4px 10px rgba(0, 0, 0, 0.08) !important;
+}
+
+body.low-sensory .ambient-orb,
+body.low-sensory .ambient-pattern,
+body.low-sensory .animate-pulse,
+body.low-sensory .animate-spin {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
